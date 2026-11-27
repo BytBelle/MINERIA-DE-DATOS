@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# El modelo se regenera con `python -m src.train`
+models/*.joblib

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wine Quality · App</title>
+<style>
+:root{--bg:#faf5f6;--card:#fff;--ink:#2a1219;--mut:#7a5a63;--line:#efdfe3;--acc:#9f1239;--c:#9f1239;--baja:#dc2626;--media:#d97706;--alta:#059669}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0c11;--card:#26121a;--ink:#fbeef1;--mut:#c4a0ab;--line:#3d1f2a;--acc:#f43f6e;--baja:#f87171;--media:#fbbf24;--alta:#34d399}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#4a0d22,#9f1239 55%,#d97706);color:#fff;padding:36px 24px 96px}
+.wrap{max-width:1080px;margin:0 auto}.hero .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,4vw,40px)}.hero p{margin:6px 0 0;opacity:.9}
+nav a{color:#fff;text-decoration:none;background:#ffffff26;padding:8px 14px;border-radius:99px;margin-left:8px;font-size:14px}nav a:hover{background:#ffffff40}
+main{margin-top:-64px;padding:0 24px 40px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #2a121914}
+.wide{grid-column:1/-1}h2{margin:0 0 16px;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:18px}.seg button{border:0;background:transparent;color:var(--mut);padding:8px 18px;border-radius:99px;cursor:pointer;font-size:14px;font-weight:600}.seg button.on{background:var(--acc);color:#fff}
+.sls{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}@media(max-width:560px){.sls{grid-template-columns:1fr}}
+.sl{margin-bottom:12px}.sl div{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.sl b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}.presets button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;font-size:13px}
+.presets button:hover{border-color:var(--acc);color:var(--acc)}
+.res{text-align:center}.res svg{width:130px;height:130px}.res svg .fill{fill:var(--c);transition:fill .4s}.res svg .gl{stroke:var(--mut);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sp{font-size:32px;font-weight:700;color:var(--c);margin:4px 0 2px;transition:color .4s}.mut{color:var(--mut);font-size:14px}
+.bar{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px;text-align:left}.bar span:first-child{width:88px}.bar span:last-child{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.bar i{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar u{display:block;height:100%;width:0;border-radius:99px;transition:width .5s}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}.chips em{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;color:#fff}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.kv div{background:var(--bg);border-radius:14px;padding:14px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:18px;word-break:break-all}
+a{color:var(--acc)}footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:30px}
+.sub{margin-bottom:26px}.sub h3{margin:0 0 10px;font-size:15px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.hm{display:grid;gap:4px;font-size:12px}.hm div{padding:9px 4px;text-align:center;border-radius:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.note{background:var(--bg);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin:0}
+.bps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.bp{background:var(--bg);border-radius:14px;padding:10px 12px}.bp svg{width:100%;height:auto;display:block}.bph{font-size:13px;margin-bottom:4px}.bph span{display:block;font-size:11px;color:var(--mut)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<header class="hero"><div class="wrap"><div><h1>🍷 Wine Quality</h1><p>Random Forest desplegado con FastAPI · CRISP-DM · datos versionados</p></div>
+<nav><a href="/docs">Swagger</a><a href="/scalar">Scalar</a><a href="/redoc">ReDoc</a></nav></div></header>
+<main><div class="wrap grid">
+<section class="card"><h2>1. Propiedades del vino</h2>
+<div class="seg" id="seg" role="group" aria-label="Tipo de vino"><button data-t="red" class="on">Tinto</button><button data-t="white">Blanco</button></div>
+<div class="sls" id="sliders"></div>
+<div class="mut" style="margin:6px 0 8px">Vinos reales del conjunto de prueba</div><div class="presets" id="presets"></div></section>
+<section class="card res"><h2 style="text-align:left">2. Predicción del modelo</h2>
+<svg viewBox="0 0 100 100" aria-label="Copa de vino"><path class="fill" d="M31 12h38c1 22-4 38-19 40-15-2-20-18-19-40z"/><path class="gl" d="M31 12h38c1 22-4 38-19 40-15-2-20-18-19-40z"/><path class="gl" d="M50 52v32M34 88h32"/></svg>
+<div class="sp" id="sp">…</div><div class="mut" id="conf">Calculando</div><div id="bars" style="margin-top:12px"></div>
+<div class="chips" id="hist"></div>
+<p class="mut" style="margin:14px 0 0;font-size:12px">baja = nota ≤ 5 · media = 6 · alta = nota ≥ 7 (escala 0–10 de catadores)</p></section>
+<section class="card wide"><h2>3. El vino en APIs externas (GBIF y Wikipedia)</h2><div id="info" class="mut">Cargando…</div></section>
+<section class="card wide"><h2>4. Modelo y datos (trazabilidad)</h2><div class="kv" id="model"></div></section>
+<section class="card wide"><h2>5. Análisis de minería de datos (EDA, atípicos, ajuste y comparación de modelos)</h2><div id="an" class="mut">Cargando…</div></section>
+</div></main>
+<footer>API propia + GBIF + Wikipedia · Minería de Datos · Ingeniería de Sistemas</footer>
+<script>
+const $=s=>document.querySelector(s),COL={baja:"var(--baja)",media:"var(--media)",alta:"var(--alta)"};
+// [clave, etiqueta, min, max, paso, decimales, unidad]
+const F=[["fixed_acidity","Acidez fija",4,16,.1,1,"g/dm³"],["volatile_acidity","Acidez volátil",.08,1.6,.01,2,"g/dm³"],["citric_acid","Ácido cítrico",0,1.7,.01,2,"g/dm³"],
+["residual_sugar","Azúcar residual",.5,30,.1,1,"g/dm³"],["chlorides","Cloruros",.01,.25,.001,3,"g/dm³"],["free_sulfur_dioxide","SO₂ libre",1,150,1,0,"mg/dm³"],
+["total_sulfur_dioxide","SO₂ total",5,300,1,0,"mg/dm³"],["density","Densidad",.985,1.005,.00001,5,"g/cm³"],["ph","pH",2.7,4,.01,2,""],
+["sulphates","Sulfatos",.2,1.5,.01,2,"g/dm³"],["alcohol","Alcohol",8,15,.1,1,"% vol."]];
+const hist=[],cache={};let timer,last="",wtype="red",EX=[];
+$("#sliders").innerHTML=F.map(([k,l,a,b,s,d,u],i)=>`<div class="sl"><div><label for="${k}">${l}</label><b id="v_${k}"></b></div><input type="range" id="${k}" min="${a}" max="${b}" step="${s}" value="${(a+b)/2}"></div>`).join("");
+const show=k=>{const f=F.find(x=>x[0]===k);$("#v_"+k).textContent=(+$("#"+k).value).toFixed(f[5])+(f[6]?" "+f[6]:"")};
+const vals=()=>({...Object.fromEntries(F.map(([k])=>[k,parseFloat($("#"+k).value)])),wine_type:wtype});
+function setType(t){wtype=t;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+function load(f){F.forEach(([k])=>{$("#"+k).value=f[k];show(k)});setType(f.wine_type);predict()}
+F.forEach(([k])=>{show(k);$("#"+k).addEventListener("input",()=>{show(k);clearTimeout(timer);timer=setTimeout(predict,150)})});
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{setType(b.dataset.t);predict()});
+async function predict(){
+  try{const r=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(vals())});
+    if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json())}
+  catch(e){$("#sp").textContent="Sin conexión";$("#conf").textContent="¿La API está corriendo? "+e.message}}
+function render(d){
+  const q=d.quality_class;document.documentElement.style.setProperty("--c",COL[q]);
+  $("#sp").textContent="Calidad "+q;
+  $("#conf").textContent="Confianza "+(d.probabilities[q]*100).toFixed(1)+"% · "+d.model_version;
+  $("#bars").innerHTML=Object.entries(d.probabilities).map(([s,p])=>`<div class="bar"><span>${s}</span><i><u style="background:${COL[s]}" data-w="${p*100}"></u></i><span>${(p*100).toFixed(1)}%</span></div>`).join("");
+  requestAnimationFrame(()=>document.querySelectorAll(".bar u").forEach(u=>u.style.width=u.dataset.w+"%"));
+  if(q!==last){last=q;hist.unshift(q);hist.splice(5)}
+  $("#hist").innerHTML=hist.map(s=>`<em style="background:${COL[s]}">${s}</em>`).join("");
+  external(wtype)}
+let extFor="";
+async function external(t){
+  if(t===extFor)return;extFor=t;$("#info").textContent="Consultando GBIF y Wikipedia…";
+  try{const d=cache[t]||(cache[t]=await(await fetch("/wine-type/"+t)).json());const g=d.gbif||{},w=d.wikipedia||{};
+    $("#info").innerHTML=`<div class="kv" style="margin-bottom:14px"><div><small>Uva (GBIF)</small><b>${g.scientific_name||"—"}</b></div><div><small>Familia</small><b>${g.family||"—"}</b></div><div><small>Orden</small><b>${g.order||"—"}</b></div><div><small>Coincidencia</small><b>${g.match||"—"}</b></div></div>`+
+    (w.extract?`<p style="color:var(--ink);line-height:1.6;margin:0 0 8px"><b>${w.title}</b> — ${w.extract.slice(0,420)}…</p><a href="${w.url}" target="_blank" rel="noopener">Ver en Wikipedia →</a>`:`<span>Wikipedia no disponible (${w.error||"sin datos"}).</span>`)}
+  catch(e){$("#info").textContent="No se pudo consultar las APIs externas: "+e.message}}
+(async()=>{try{const m=await(await fetch("/model/info")).json();
+  const it=[["Modelo",m.model_version],["Algoritmo",m.algorithm],["Accuracy",m.metrics.accuracy],["F1 macro",m.metrics.f1_macro],["Línea base",m.metrics.baseline_accuracy],["Train / Test",m.metrics.n_train+" / "+m.metrics.n_test],["Datos",m.data.version+" · "+m.data.rows+" filas"],["SHA-256",m.data.sha256.slice(0,12)+"…"],["Entorno","Python "+m.environment.python+" · sklearn "+m.environment["scikit-learn"]]];
+  $("#model").innerHTML=it.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("")}catch(e){$("#model").textContent="Modelo no cargado"}})();
+(async()=>{try{EX=await(await fetch("/examples")).json();
+  $("#presets").innerHTML=EX.map((e,i)=>`<button data-i="${i}">${e.name}</button>`).join("");
+  document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>load(EX[b.dataset.i].features));load(EX[EX.length-1].features)}catch(e){predict()}})();
+
+const FL=Object.fromEntries([...F.map(f=>[f[0],f[1]]),["wine_type","Tipo de vino"]]);
+const pc=v=>(v*100).toFixed(1)+"%",bars=(rows,max)=>rows.map(([n,v,t,c])=>`<div class="bar"><span style="width:130px">${n}</span><i><u style="background:${c||"var(--acc)"};width:${Math.abs(v)/max*100}%"></u></i><span style="width:110px">${t}</span></div>`).join("");
+const dec=Object.fromEntries(F.map(f=>[f[0],f[5]])),fmt=(k,v)=>v.toFixed(Math.min(Math.max(dec[k],1),4));
+function boxplot(k,cl,BP,O){
+ const L=14,R=224,H=102,d=BP[k],ws=cl.flatMap(c=>[d[c].whisker_low,d[c].whisker_high]),lo0=Math.min(...ws),hi0=Math.max(...ws),sp=(hi0-lo0)||1,lo=lo0>=0?Math.max(lo0-.25*sp,0):lo0-.25*sp,hi=hi0+.25*sp,
+ x=v=>(L+(v-lo)/(hi-lo)*(R-L)).toFixed(1),col=c=>`var(--${c})`;let g="";
+ cl.forEach((c,i)=>{const b=d[c],y=16+i*26,st=`stroke:${col(c)};stroke-width:1.5`;let fh=0,fl=0;
+  g+=`<line x1="${x(b.whisker_low)}" x2="${x(b.whisker_high)}" y1="${y}" y2="${y}" style="${st}"/><line x1="${x(b.whisker_low)}" x2="${x(b.whisker_low)}" y1="${y-4}" y2="${y+4}" style="${st}"/><line x1="${x(b.whisker_high)}" x2="${x(b.whisker_high)}" y1="${y-4}" y2="${y+4}" style="${st}"/>`+
+  `<rect x="${x(b.q1)}" y="${y-7}" width="${Math.max(x(b.q3)-x(b.q1),2).toFixed(1)}" height="14" rx="2" style="fill:${col(c)};fill-opacity:.3;${st}"/><line x1="${x(b.median)}" x2="${x(b.median)}" y1="${y-7}" y2="${y+7}" style="stroke:var(--ink);stroke-width:2"/>`;
+  b.outliers.forEach(v=>{if(v>hi)fh++;else if(v<lo)fl++;else g+=`<circle cx="${x(v)}" cy="${y}" r="1.8" style="fill:${col(c)};fill-opacity:.55"/>`});
+  if(fh)g+=`<polygon points="${R+6},${y-4} ${R+13},${y} ${R+6},${y+4}" style="fill:${col(c)}"><title>${fh} atípicos más allá de la escala (máx. ${b.outliers[b.outliers.length-1]})</title></polygon>`;
+  if(fl)g+=`<polygon points="${L-6},${y-4} ${L-13},${y} ${L-6},${y+4}" style="fill:${col(c)}"><title>${fl} atípicos más allá de la escala (mín. ${b.outliers[0]})</title></polygon>`});
+ g+=`<text x="${L}" y="${H-3}" style="font-size:9px;fill:var(--mut)">${fmt(k,lo)}</text><text x="${R}" y="${H-3}" text-anchor="end" style="font-size:9px;fill:var(--mut)">${fmt(k,hi)}</text>`;
+ return `<div class="bp"><div class="bph"><b>${FL[k]}</b><span>Global: ${O[k].n_outliers} atípico${O[k].n_outliers==1?"":"s"} (${O[k].pct_outliers}%) · máx. ${O[k].max}</span><span>Dentro de su clase: ${cl.reduce((t,c)=>t+d[c].n_outliers,0)}</span></div><svg viewBox="0 0 238 ${H}" role="img" aria-label="Boxplot de ${FL[k]} por clase de calidad">${g}</svg></div>`}
+function analysisExtra(a,E,cl){
+ const O=E.outliers,BP=E.boxplot_by_class,T=a.tuning;if(!O)return"";
+ const ro=Object.entries(O).sort((p,q)=>q[1].pct_outliers-p[1].pct_outliers),
+ out=`<div class="sub"><h3>Valores atípicos por variable (regla 1,5 × IQR sobre todo el conjunto)</h3>${bars(ro.map(([k,v])=>[FL[k],v.pct_outliers,v.n_outliers+" · "+v.pct_outliers+"%"]),ro[0][1].pct_outliers)}<p class="note" style="margin-top:10px">Se <b>detectan</b> pero no se eliminan ni se modifican: la v3 conserva todos los valores. Tratarlos (recortar, transformar o eliminar) sería una versión nueva de los datos (v4). El Random Forest es poco sensible a valores extremos porque divide por umbrales.</p></div>`;
+ let tu="";if(T){const dt=T.tuned_test.accuracy-T.default_test.accuracy,dc=T.default_cv?T.best_cv.cv_accuracy-T.default_cv.cv_accuracy:null;
+  tu=`<div class="sub"><h3>Ajuste de hiperparámetros · Random Forest</h3><div class="kv" style="margin-bottom:10px"><div><small>Test · por defecto</small><b>${pc(T.default_test.accuracy)}</b></div><div><small>Test · ajustado</small><b>${pc(T.tuned_test.accuracy)}</b></div>${T.default_cv?`<div><small>CV (train) · defecto → ajustado</small><b style="white-space:nowrap;font-size:15px">${pc(T.default_cv.cv_accuracy)} → ${pc(T.best_cv.cv_accuracy)}</b></div>`:""}</div>
+  <p class="note">GridSearchCV: ${T.n_combinations} combinaciones × 5 folds, <b>solo sobre el entrenamiento</b>. Mejor: ${Object.entries(T.best_params).map(([k,v])=>k+"="+v).join(", ")}. ${dc!==null?`En validación cruzada gana ${(dc*100).toFixed(1)} pts, pero `:""}en el test ${dt>.005?`se confirma la mejora (+${(dt*100).toFixed(1)} pts).`:`no se confirma (${(dt*100).toFixed(1)} pts, dentro del ruido de 1 064 vinos): se mantiene el modelo por defecto.`}</p></div>`}
+ const lg=`<div class="lg">${cl.map(c=>`<span><i style="background:var(--${c})"></i>${c}</span>`).join("")}<span>caja = Q1–Q3 · raya = mediana · bigotes = 1,5 × IQR · puntos = atípicos respecto a su propia clase · ▸ = atípicos fuera de escala</span></div>`;
+ return `<div class="two">${out}${tu||"<div></div>"}</div><div class="sub"><h3>Distribución de cada variable por clase de calidad (boxplots)</h3>${lg}<div class="bps">${F.map(f=>boxplot(f[0],cl,BP,O)).join("")}</div></div>`}
+async function loadAnalysis(){try{const a=await(await fetch("/analysis")).json(),E=a.eda,R=a.random_forest,cl=R.classes,ft=F.map(f=>f[0]);
+ const tb=`<table><tr><th>Variable (media ± desv.)</th>${cl.map(c=>`<th>${c}</th>`).join("")}</tr>${F.map(([k,l,,,,d])=>`<tr><td>${l}</td>${cl.map(c=>`<td>${E.mean_by_class[c][k].toFixed(Math.min(Math.max(d,1),4))} ± ${E.std_by_class[c][k].toFixed(Math.min(Math.max(d,1),4))}</td>`).join("")}</tr>`).join("")}<tr><td><b>Vinos (n)</b></td>${cl.map(c=>`<td><b>${E.class_counts[c]}</b></td>`).join("")}</tr></table>`;
+ const cq=E.corr_with_quality?`<div class="sub"><h3>Correlación de cada variable con la nota (0–10)</h3>${bars(Object.entries(E.corr_with_quality).map(([k,v])=>[FL[k],v,(v>0?"+":"")+v.toFixed(2),v>=0?"var(--alta)":"var(--baja)"]),.5)}<p class="mut" style="margin:8px 0 0">El alcohol es la variable que más se asocia con una mejor nota.</p></div>`:"";
+ const de=a.duplicates_effect,dup=de?`<div class="sub"><h3>Efecto de los duplicados (mismo modelo y semilla)</h3><div class="kv" style="margin-bottom:10px"><div><small>v1 · con duplicados (${de.v1_con_duplicados.rows} filas)</small><b>${pc(de.v1_con_duplicados.accuracy)}</b></div><div><small>v2 · sin duplicados (${de.v2_sin_duplicados.rows} filas)</small><b>${pc(de.v2_sin_duplicados.accuracy)}</b></div></div><p class="note">Con duplicados, un mismo vino puede caer en entrenamiento y en prueba: el modelo "ya lo vio" y la métrica sale inflada (+${((de.v1_con_duplicados.accuracy-de.v2_sin_duplicados.accuracy)*100).toFixed(1)} pts). Por eso se entrena con v2/v3.</p></div>`:"";
+ const top=a.cv_comparison[0],rows=a.cv_comparison.map(m=>[m.model,m.cv_mean,pc(m.cv_mean)+" ± "+(m.cv_std*100).toFixed(1),m.model==="Random Forest"?"var(--acc)":"#b89aa4"]);
+ rows.push(["Línea base",a.baseline_accuracy,pc(a.baseline_accuracy),"var(--line)"]);
+ const cv=bars(rows,1);
+ const cm=`<div class="hm" style="grid-template-columns:90px repeat(${cl.length},1fr) 60px"><div></div>${cl.map(c=>`<div>pred. ${c}</div>`).join("")}<div>F1</div>${cl.map((c,i)=>`<div style="text-align:left">real ${c}</div>`+R.confusion_matrix[i].map((v,j)=>`<div style="background:${i==j?"rgba(5,150,105,.3)":v?"rgba(220,38,38,.22)":"var(--bg)"}"><b>${v}</b></div>`).join("")+`<div>${R.per_class[c]["f1-score"].toFixed(2)}</div>`).join("")}</div>`;
+ const fi=Object.entries(R.feature_importance),imp=bars(fi.map(([f,v])=>[FL[f],v,pc(v)]),fi[0][1]);
+ const extra=analysisExtra(a,E,cl);
+ $("#an").innerHTML=`<div class="two"><div class="sub"><h3>Perfil por clase de calidad (${E.n_rows} vinos, datos ${a.data.version})</h3>${tb}</div><div>${cq}${dup}</div></div>
+ <div class="two"><div class="sub"><h3>Comparación de modelos · validación cruzada 5 folds</h3>${cv}<p class="mut" style="margin:8px 0 0">Mejor: ${top.model} (${pc(top.cv_mean)}, F1 macro ${top.cv_f1_macro.toFixed(2)}). Todos superan la línea base, pero ninguno es perfecto: la nota es subjetiva.</p></div><div class="sub"><h3>Random Forest: matriz de confusión (test)</h3>${cm}<h3 style="margin-top:18px">Importancia de variables</h3>${imp}</div></div>${extra}`}
+ catch(e){$("#an").textContent="Análisis no disponible. Ejecuta: python -m src.analysis"}}
+loadAnalysis();
+</script></body></html>

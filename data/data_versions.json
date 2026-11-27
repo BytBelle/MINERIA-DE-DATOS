@@ -1,0 +1,26 @@
+{
+  "versions": {
+    "v1": {
+      "path": "data/raw/wine_v1.csv",
+      "sha256": "a718ab3dcce0d6139db8edc9b00c88bd86422698ef11d25698d33b7569c4a692",
+      "rows": 6497,
+      "description": "Wine Quality crudo: tinto + blanco (UCI), nota 3-9",
+      "registered_at": "2026-11-27T06:11:15+00:00"
+    },
+    "v2": {
+      "path": "data/processed/wine_v2.csv",
+      "sha256": "b5c4801c4a5eae87b4618e0c0fc690e2f09b4b3f71c9c42aea0a696c64e3b9b8",
+      "rows": 5320,
+      "description": "Sin filas duplicadas",
+      "registered_at": "2026-11-27T06:11:15+00:00"
+    },
+    "v3": {
+      "path": "data/processed/wine_v3.csv",
+      "sha256": "e600617bce5e10621ad6a0e1ad66988f45c37b0576de7a8a1a62ef6dfff6d964",
+      "rows": 5320,
+      "description": "Sin duplicados; nota agrupada en quality_label (baja/media/alta)",
+      "registered_at": "2026-11-27T06:11:15+00:00"
+    }
+  },
+  "latest": "v3"
+}

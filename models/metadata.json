@@ -1,0 +1,50 @@
+{
+  "model_version": "rf-v3-20261127063948",
+  "trained_at": "2026-11-27T06:39:48+00:00",
+  "algorithm": "RandomForestClassifier",
+  "params": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "test_size": 0.2
+  },
+  "features": [
+    "fixed_acidity",
+    "volatile_acidity",
+    "citric_acid",
+    "residual_sugar",
+    "chlorides",
+    "free_sulfur_dioxide",
+    "total_sulfur_dioxide",
+    "density",
+    "ph",
+    "sulphates",
+    "alcohol",
+    "wine_type"
+  ],
+  "target": "quality_label",
+  "classes": [
+    "baja",
+    "media",
+    "alta"
+  ],
+  "data": {
+    "version": "v3",
+    "path": "data/processed/wine_v3.csv",
+    "sha256": "e600617bce5e10621ad6a0e1ad66988f45c37b0576de7a8a1a62ef6dfff6d964",
+    "rows": 5320,
+    "description": "Sin duplicados; nota agrupada en quality_label (baja/media/alta)",
+    "registered_at": "2026-11-27T06:11:15+00:00"
+  },
+  "metrics": {
+    "accuracy": 0.6438,
+    "f1_macro": 0.6217,
+    "baseline_accuracy": 0.437,
+    "n_train": 4256,
+    "n_test": 1064
+  },
+  "environment": {
+    "python": "3.13.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1"
+  }
+}
